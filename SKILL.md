@@ -607,6 +607,17 @@ Saludos,
 [Nombre]
 ```
 
+**Para inmobiliaria/inversión (Instagram followers):**
+*(requiere enriquecimiento IA para `{{first_name}}`)*
+```
+Hola, {{first_name}}.
+
+Vi que sigues a {{instagram_account}} y me preguntaba si estás mirando algo para invertir en [zona] o si de momento sigues el mercado por curiosidad.
+
+Un saludo,
+[Nombre]
+```
+
 ### Adaptación por idioma
 
 - Detecta el idioma del target basándote en la ubicación y la plataforma.
