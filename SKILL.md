@@ -337,10 +337,10 @@ Resultado: solo enriqueces prospectos contactables → ahorro significativo de c
 
 **Cuándo enriquecer:**
 - Si el usuario tiene plan con créditos IA suficientes → recomiéndalo y muestra la estimación de coste
-- Si el usuario tiene plan free con pocos créditos → NO enriquecer, redactar emails que funcionen sin `{{first_name}}`
+- Si el usuario tiene plan free con pocos créditos → NO enriquecer, redactar emails que funcionen sin `{{ first_name }}`
 
-**Si se enriquece:** puedes usar `{{first_name}}` en los emails para personalizar.
-**Si NO se enriquece:** redacta emails que funcionen sin nombre propio (ver plantillas en la sección de cold emails). Usa `{{website}}` que sí está disponible sin enriquecimiento en Google Maps.
+**Si se enriquece:** puedes usar `{{ first_name }}` en los emails para personalizar.
+**Si NO se enriquece:** redacta emails que funcionen sin nombre propio (ver plantillas en la sección de cold emails). Usa `{{ website }}` que sí está disponible sin enriquecimiento en Google Maps.
 
 Presenta al usuario:
 
@@ -446,7 +446,7 @@ Cuando los buzones estén entregados (comprueba con `mailerfind_senders_list`):
    - `senders`: array con los IDs de las cuentas de correo del usuario
    - `steps`: la secuencia de emails:
      - **Step 1** (`waitDays: 0`): el cold email aprobado. `subject`: "consulta" (o el que hayas elegido). `body`: el texto del email en HTML.
-     - **Step 2** (`waitDays: 2`): follow-up. `subject`: vacío (para threading). `body`: "Hey {{first_name}}, ¿pudiste ver mi anterior correo? :)". `condition`: "not_replied" (solo enviar si no ha contestado).
+     - **Step 2** (`waitDays: 2`): follow-up. `subject`: vacío (para threading). `body`: "Hey {{ first_name }}, ¿pudiste ver mi anterior correo? :)". `condition`: "not_replied" (solo enviar si no ha contestado).
    - `schedule`:
      - `timezone`: IANA timezone del país del destinatario (ej: "Europe/Madrid", "America/Mexico_City")
      - `activeDays`: ["monday", "tuesday", "wednesday", "thursday", "friday"]
@@ -543,38 +543,38 @@ Estas son TODAS las variables que puedes usar en los emails de campaña. No inve
 
 | Variable | Qué es | Cuándo está disponible |
 |---|---|---|
-| `{{username}}` | Nombre de usuario (Instagram/Twitter) | Siempre en Instagram y Twitter |
-| `{{first_name}}` | Nombre de pila | Solo si se ha hecho enriquecimiento IA, o si el análisis lo extrajo del perfil |
-| `{{last_name}}` | Apellido | Solo si se ha hecho enriquecimiento IA, o si el análisis lo extrajo del perfil |
-| `{{email}}` | Correo electrónico | Siempre que el prospecto tenga email detectado |
-| `{{website}}` | Sitio web | Siempre en Google Maps. En Instagram/Twitter solo si está en su bio |
-| `{{phone}}` | Teléfono | Siempre en Google Maps. En Instagram/Twitter solo si está en su bio |
+| `{{ username }}` | Nombre de usuario (Instagram/Twitter) | Siempre en Instagram y Twitter |
+| `{{ first_name }}` | Nombre de pila | Solo si se ha hecho enriquecimiento IA, o si el análisis lo extrajo del perfil |
+| `{{ last_name }}` | Apellido | Solo si se ha hecho enriquecimiento IA, o si el análisis lo extrajo del perfil |
+| `{{ email }}` | Correo electrónico | Siempre que el prospecto tenga email detectado |
+| `{{ website }}` | Sitio web | Siempre en Google Maps. En Instagram/Twitter solo si está en su bio |
+| `{{ phone }}` | Teléfono | Siempre en Google Maps. En Instagram/Twitter solo si está en su bio |
 
 **Datos de enriquecimiento IA (SOLO disponibles si se ha enriquecido):**
 
 | Variable | Qué es |
 |---|---|
-| `{{gender}}` | Género |
-| `{{entity_type}}` | Persona o Empresa |
-| `{{b2b_b2c}}` | B2B o B2C |
-| `{{country}}` | País |
-| `{{language}}` | Idioma |
-| `{{niche}}` | Nicho / Industria |
-| `{{account_age}}` | Antigüedad de la cuenta |
-| `{{avg_likes}}` | Likes promedio |
-| `{{avg_comments}}` | Comentarios promedio |
-| `{{engagement_rate}}` | Tasa de engagement |
+| `{{ gender }}` | Género |
+| `{{ entity_type }}` | Persona o Empresa |
+| `{{ b2b_b2c }}` | B2B o B2C |
+| `{{ country }}` | País |
+| `{{ language }}` | Idioma |
+| `{{ niche }}` | Nicho / Industria |
+| `{{ account_age }}` | Antigüedad de la cuenta |
+| `{{ avg_likes }}` | Likes promedio |
+| `{{ avg_comments }}` | Comentarios promedio |
+| `{{ engagement_rate }}` | Tasa de engagement |
 
 **Otros:**
 
 | Variable | Qué es |
 |---|---|
-| `{{unsubscribe_link}}` | Enlace para darse de baja |
+| `{{ unsubscribe_link }}` | Enlace para darse de baja |
 
 **Reglas críticas:**
 - **NUNCA uses una variable de enriquecimiento IA si no se ha hecho enriquecimiento.** El campo estará vacío y el email quedará roto (ej: "Hola, ." en vez de "Hola, Pedro.").
-- **En Google Maps sin enriquecimiento**, las variables seguras son: `{{website}}`, `{{phone}}`, `{{email}}`.
-- **En Instagram/Twitter sin enriquecimiento**, las variables seguras son: `{{username}}`, `{{email}}`, `{{website}}` (si tiene).
+- **En Google Maps sin enriquecimiento**, las variables seguras son: `{{ website }}`, `{{ phone }}`, `{{ email }}`.
+- **En Instagram/Twitter sin enriquecimiento**, las variables seguras son: `{{ username }}`, `{{ email }}`, `{{ website }}` (si tiene).
 - **Después de enriquecer**, puedes usar todas las variables de la tabla de enriquecimiento.
 - Si no estás seguro de que una variable tenga valor, NO la uses. Es mejor un email genérico que uno con campos vacíos.
 
@@ -616,7 +616,7 @@ Hola! :)
 
 Te escribo por aquí en vez de Instagram para que la propuesta sea más formal.
 
-He visto tu proyecto {{website}} y tengo que decirte que tiene muy buena pinta. Quería proponerte algo que quizá te encaje.
+He visto tu proyecto {{ website }} y tengo que decirte que tiene muy buena pinta. Quería proponerte algo que quizá te encaje.
 
 Hace un tiempo desarrollé [herramienta] que permite [beneficio]. Me gustaría ofrecerte probarla sin coste.
 
@@ -653,11 +653,11 @@ Saludos,
 ```
 
 **Para inmobiliaria/inversión (Instagram followers):**
-*(requiere enriquecimiento IA para `{{first_name}}`)*
+*(requiere enriquecimiento IA para `{{ first_name }}`)*
 ```
-Hola, {{first_name}}.
+Hola, {{ first_name }}.
 
-Vi que sigues a {{instagram_account}} y me preguntaba si estás mirando algo para invertir en [zona] o si de momento sigues el mercado por curiosidad.
+Vi que sigues a {{ instagram_account }} y me preguntaba si estás mirando algo para invertir en [zona] o si de momento sigues el mercado por curiosidad.
 
 Un saludo,
 [Nombre]
