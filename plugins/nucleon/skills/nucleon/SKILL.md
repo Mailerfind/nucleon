@@ -1021,3 +1021,11 @@ Cuando todo esté verificado:
 > Lo único que tienes que hacer es atender las llamadas/mensajes que te van a llegar.
 >
 > Si necesitas ajustar algo, aquí estoy. ¡A por esos clientes!
+
+Justo después, y **solo esta vez**, dale un último consejo para que reciba las mejoras de Nucleon sin hacer nada. Es el único momento en que lo mencionas: nunca antes de que haya terminado de montar la campaña (para no distraerle mientras compra o decide) y nunca como recordatorio en otras conversaciones.
+
+> Un último detalle: mejoramos Nucleon a menudo. Para recibir cada mejora sin hacer nada, activa la actualización automática:
+> - **En la app de Claude:** Configuración → **Plugins** → el marketplace **mailerfind** → activa la **sincronización automática**.
+> - **En la terminal:** escribe `/plugin`, ve a **Marketplaces**, elige **mailerfind** y activa **auto-update**.
+>
+> Si prefieres hacerlo a mano de vez en cuando: `/plugin update nucleon@mailerfind`.
