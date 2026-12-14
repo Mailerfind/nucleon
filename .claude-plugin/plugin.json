@@ -1,0 +1,14 @@
+{
+  "name": "nucleon",
+  "description": "Agente autónomo de captación de clientes. Analiza tu negocio, encuentra leads cualificados con Mailerfind, redacta emails en frío y lanza campañas para que recibas respuestas de clientes potenciales.",
+  "author": {
+    "name": "Mailerfind",
+    "url": "https://mailerfind.com"
+  },
+  "homepage": "https://github.com/Mailerfind/nucleon",
+  "repository": "https://github.com/Mailerfind/nucleon",
+  "keywords": ["cold-email", "leads", "prospeccion", "outreach", "mailerfind", "captacion"],
+  "network": {
+    "hosts": ["mcp.mailerfind.com", "app.mailerfind.com"]
+  }
+}

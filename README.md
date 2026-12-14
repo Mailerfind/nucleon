@@ -6,19 +6,49 @@ Nucleon analiza tu negocio, encuentra clientes potenciales, redacta emails perso
 
 ---
 
-## Cómo usarlo (2 minutos)
+## Cómo instalarlo (1 minuto)
 
-### 1. Descarga el archivo
-
-[**Descargar nucleon.zip**](https://github.com/Mailerfind/nucleon/releases/latest/download/nucleon.zip)
-
-### 2. Abre Claude Code
+### 1. Abre Claude Code
 
 Si no lo tienes, descárgalo gratis en [claude.ai/download](https://claude.ai/download).
 
-### 3. Arrastra el archivo
+### 2. Copia y pega esto en el chat
 
-Arrastra el `nucleon.zip` que has descargado directamente al chat de Claude Code. Él se encarga del resto.
+```
+/plugin install nucleon --marketplace Mailerfind/nucleon
+```
+
+Pulsa Enter. Listo, Nucleon y la conexión con Mailerfind quedan instalados.
+
+### 3. Empieza
+
+Escribe en el chat:
+
+```
+/nucleon:nucleon
+```
+
+Nucleon te guiará paso a paso, incluido crear tu cuenta gratuita de Mailerfind.
+
+---
+
+## Otra forma: arrastrar un archivo
+
+Si prefieres no escribir comandos:
+
+1. [**Descarga nucleon.zip**](https://github.com/Mailerfind/nucleon/releases/latest/download/nucleon.zip)
+2. Arrástralo al chat de Claude Code
+3. Nucleon arranca solo
+
+---
+
+## Recibe las mejoras automáticamente
+
+Mejoramos Nucleon a menudo. Para recibir cada mejora sin hacer nada:
+
+1. Escribe `/plugin` en el chat
+2. Ve a **Marketplaces** y elige **mailerfind**
+3. Activa **auto-update**
 
 ---
 
@@ -38,4 +68,4 @@ Arrastra el `nucleon.zip` que has descargado directamente al chat de Claude Code
 
 ---
 
-**Hecho por [Mailerfind](https://mailerfind.com)** — La plataforma de captación de clientes por email.
+**Hecho por [Mailerfind](https://mailerfind.com)**. La plataforma de captación de clientes por email.

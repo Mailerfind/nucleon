@@ -1,0 +1,17 @@
+{
+  "name": "mailerfind",
+  "owner": {
+    "name": "Mailerfind",
+    "url": "https://mailerfind.com"
+  },
+  "metadata": {
+    "description": "Plugins oficiales de Mailerfind para Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "nucleon",
+      "source": "./",
+      "description": "Agente autónomo de captación de clientes: encuentra leads, redacta emails en frío y lanza campañas con Mailerfind."
+    }
+  ]
+}
