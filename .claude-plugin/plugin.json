@@ -7,6 +7,9 @@
   },
   "homepage": "https://github.com/Mailerfind/nucleon",
   "repository": "https://github.com/Mailerfind/nucleon",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://mailerfind.com/privacy-policy/",
+  "termsOfServiceUrl": "https://mailerfind.com/terms-and-conditions/",
   "keywords": ["cold-email", "leads", "prospeccion", "outreach", "mailerfind", "captacion"],
   "network": {
     "hosts": ["mcp.mailerfind.com", "app.mailerfind.com"]
