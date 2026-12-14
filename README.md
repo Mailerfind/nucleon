@@ -8,21 +8,23 @@ Nucleon analiza tu negocio, encuentra clientes potenciales, redacta emails perso
 
 ## Cómo instalarlo (1 minuto)
 
-### 1. Abre Claude
+### 1. Abre Claude Code
 
-Si no lo tienes, descárgalo en [claude.ai/download](https://claude.ai/download).
+En la app de escritorio de Claude, en la pestaña **Code**, o en la terminal. Si no tienes la app, descárgala en [claude.ai/download](https://claude.ai/download).
 
 ### 2. Instala Nucleon
 
-**En la app de escritorio:** pulsa el botón **+** de la barra de abajo, entra en **Plugins**, busca **Nucleon** y pulsa **Instalar**. Si no aparece, añade el marketplace `Mailerfind/nucleon` desde ese mismo menú y vuelve a buscarlo.
-
-**En la terminal:** copia y pega esto en el chat y pulsa Enter.
+Copia y pega esto en el chat de Claude Code y pulsa Enter:
 
 ```
 /plugin install nucleon --marketplace Mailerfind/nucleon
 ```
 
-Listo, Nucleon y la conexión con Mailerfind quedan instalados.
+Listo, Nucleon y la conexión con Mailerfind quedan instalados. Claude te avisará de que el plugin no es de Anthropic: es normal, viene directamente de Mailerfind.
+
+Si el chat no acepta el comando, abre el botón **+** de la barra de abajo → **Plugins**, añade el marketplace `Mailerfind/nucleon` e instala **nucleon**.
+
+Necesitas Claude Code, que viene incluido en los planes de pago de Claude (Pro o superior). El plan gratuito no lo incluye.
 
 ### 3. Opcional: el panel en vivo
 
