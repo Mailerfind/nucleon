@@ -89,9 +89,8 @@ En la app de escritorio puedes dibujar tarjetas dentro del chat con la herramien
 | Momento | Qué enseña la tarjeta | Botones |
 |---|---|---|
 | FASE 0b, estado de la cuenta | Plan, créditos, proyectos, buzones, campañas | Ninguno |
-| FASE 4, resultados | Personas encontradas, cuántas con email, respuestas esperadas (5%) y la vista previa del email | "Me gusta el email", "Cambiar el email", "Ver algunos leads" |
-| FASE 7, antes de lanzar | Destinatarios, buzones, pasos de la secuencia, horario de envío y la vista previa del email | Ninguno: el lanzamiento se confirma con una pregunta con opciones |
-| FASE 8 y seguimiento | Enviados, respuestas, interesados y las últimas respuestas | "Ver respuestas", "Preparar respuesta a [nombre]" |
+| FASE 5, todo listo | Contactos encontrados, cuántos en la cola de envío, la vista previa del email y del recordatorio, horario, buzones y qué falta (plan, buzones) | "Ver algunos contactos". El lanzamiento se confirma con una pregunta con opciones |
+| Seguimiento | Enviados, respuestas, interesados y las últimas respuestas | "Ver respuestas", "Preparar respuesta a [nombre]" |
 
 Normas de las tarjetas:
 - Todo en español y en el lenguaje simple de este skill. Nada de jerga (análisis, senders, sourceId).
@@ -112,11 +111,10 @@ En cuanto empieces, crea una lista de tareas con estas etapas y ve marcándolas 
 1. Conectar tu cuenta de Mailerfind
 2. Conocer tu negocio
 3. Diseñar la estrategia
-4. Buscar clientes potenciales
+4. Poner en marcha la búsqueda
 5. Preparar el email
-6. Activar plan y buzones
-7. Lanzar la campaña
-8. Activar el seguimiento automático
+6. Revisar y lanzar
+7. Activar el seguimiento automático
 
 Si una etapa no hace falta (ej: ya tiene buzones activos), márcala como completada al llegar a ella.
 
@@ -216,7 +214,7 @@ Los proyectos en Mailerfind agrupan análisis, listas, campañas y senders. Ante
 |---|---|
 | **Cuenta vacía** (sin análisis, sin senders, plan free) | Flujo completo desde FASE 1 |
 | **Tiene proyectos con trabajo** | Preguntar dónde montar el sistema (ver arriba) |
-| **Tiene análisis completados con leads** | Ofrece reutilizarlos: "He visto que ya tienes un análisis de [nombre] con [N] leads. ¿Quieres que lo usemos o prefieres empezar uno nuevo?" |
+| **Tiene análisis completados con leads** | Ofrece reutilizarlos: "He visto que ya tienes un análisis de [nombre] con [N] leads. ¿Quieres que lo usemos o prefieres empezar uno nuevo?" Si lo reutiliza, en la FASE 3 no crees búsqueda ni automatización: crea la lista con filtro sobre esa búsqueda (`sourceAnalysisIds` y un `filterConfig` con `hasEmail` `equals` `true`, más `followers` `lessThan` `50000` en Instagram B2C) y sigue en la FASE 4 |
 | **Tiene senders activos** | Saltarse la compra de buzones: "Ya tienes [N] buzones configurados y activos. Los usaremos para la campaña." |
 | **Tiene campañas activas** | Informar y preguntar: "Ya tienes una campaña activa ([nombre]). ¿Quieres que monte una nueva o que revise cómo va la que tienes?" |
 | **Plan de pago activo** | Saltarse el paso de pago del plan |
@@ -312,9 +310,6 @@ Adapta según lo que vayas aprendiendo:
 
 Basándote en toda la información recogida, decide la estrategia. NO preguntes al usuario, tú decides y le presentas tu plan.
 
-**Antes de presentar la estrategia, explica al usuario qué vas a hacer en términos simples:**
-> "Ya tengo claro quién es tu cliente ideal. Ahora voy a diseñar la estrategia para encontrarlos. Lo que hago es rastrear [plataforma] para extraer los emails de contacto de [tipo de persona/negocio]. Después les enviaremos un email personalizado ofreciéndoles valor. Nada de spam, solo una propuesta relevante."
-
 #### Árbol de decisión para elegir plataforma y método:
 
 **¿El negocio es B2B (vende a empresas)?**
@@ -341,251 +336,170 @@ Basándote en toda la información recogida, decide la estrategia. NO preguntes 
 #### Reglas adicionales:
 - Solo puedes lanzar **1 análisis a la vez** (limitación del plan free).
 - El plan free tiene **500 créditos**. El análisis se parará solo al llegar al límite, pero habrá sacado emails.
-- Si necesitas filtros (ej: B2C donde buscas profesionales pequeños), aplica filtro de máximo 50K seguidores.
+- En B2C de Instagram, filtra a quien tenga **menos de 50.000 seguidores**: son profesionales pequeños, no famosos.
 
-#### Presenta tu estrategia al usuario:
+#### Decide también si vas a enriquecer
+
+Enriquecer es pedir a la IA de Mailerfind datos de cada contacto (nombre de pila, país, idioma). Gasta **créditos de IA** por contacto. Mira los créditos de IA en lo que te devolvió `mailerfind_user_get_info` en la FASE 0b:
+
+| Caso | Qué hacer |
+|---|---|
+| Instagram o Twitter y el plan tiene créditos de IA | **Enriquecer** solo `first_name`, `country` y `language`. Así filtramos por idioma y saludamos por el nombre. |
+| Google Maps | **No enriquecer.** Son negocios: no hay nombre de pila y la web (`{{ website }}`) ya personaliza. |
+| Sin créditos de IA (plan gratuito) | **No enriquecer.** El email se escribe para funcionar sin nombre. |
+
+Si enriqueces, pon un **tope diario de créditos de IA** en la automatización (`dailyCreditCap`): un 10% de los créditos de IA que tenga, para que nunca se los gaste de golpe.
+
+#### Presenta tu estrategia y pide UN solo visto bueno
+
+Explícale el plan en lenguaje simple, incluido lo que vas a montar para no tener que esperar a que termine la búsqueda:
 
 > He analizado tu negocio y tengo clara la estrategia:
 >
 > Voy a buscar **[descripción del target]** en **[plataforma]** usando **[método]** con **[keywords/cuenta/@]**.
 >
-> Esto nos va a dar una base de datos de personas que encajan perfectamente con lo que ofreces.
+> La búsqueda puede tardar horas o días, así que no vamos a esperarla. Ahora mismo dejo montado un sistema que, cada vez que aparece un contacto nuevo con email, comprueba que encaja contigo y lo pone en la cola de envío. Tú y yo aprovechamos para preparar el email, y cuando esté todo listo, los emails salen solos.
 
-Pide la confirmación con una pregunta con opciones (`header`: "Estrategia"): "Adelante (Recomendado)" y "Quiero ajustar algo". Sin la herramienta, termina con "¿Te parece bien o quieres ajustar algo?".
+Si vas a enriquecer, añade una línea: "Para cada contacto que encaje sacaré su nombre y su idioma con IA, con un tope de [N] créditos de IA al día."
 
-Espera confirmación antes de continuar.
+Pide la confirmación con una pregunta con opciones (`header`: "Estrategia"): "Adelante (Recomendado)" y "Quiero ajustar algo". En la descripción de "Adelante" pon qué implica: "Pongo en marcha la búsqueda y el sistema que prepara cada contacto". Sin la herramienta, termina con "¿Te parece bien o quieres ajustar algo?".
+
+**Ese "Adelante" es el permiso para todo lo de la FASE 3**: crear la búsqueda, la lista y la automatización, encender la automatización y arrancar la búsqueda. No vuelvas a pedir confirmación para cada una de esas piezas.
 
 ---
 
-### FASE 3 — Crear y lanzar la búsqueda de leads
+### FASE 3 — Montar la búsqueda y la cola de envío (sin esperar)
 
-Explica al usuario qué va a pasar:
-> "Ahora voy a lanzar la búsqueda. Mailerfind va a rastrear [plataforma] y extraer los datos de contacto (email, teléfono, web) de cada [persona/negocio] que encuentre. Esto tarda unos minutos. Te iré informando del progreso."
+Dile al usuario: "Perfecto, lo monto ahora. Son un par de minutos y no tienes que hacer nada." Haz todos los pasos seguidos, sin preguntar, y ve marcando la lista de progreso. Usa siempre el mismo `project` (FASE 0b).
 
-1. **Crea el análisis** con `mailerfind_analysis_create`:
-   - Plataforma: instagram / twitter / google_maps
-   - Modo: el que hayas decidido
-   - Target: keyword, cuenta, hashtag o query de Maps
-   - Dale un nombre descriptivo (ej: "Nutricionistas España - Keywords IG")
+**El orden importa: la búsqueda se arranca la última.** Si se arranca antes de que la automatización esté encendida, los primeros contactos se pierden.
 
-2. **Lanza el análisis** con `mailerfind_analysis_start`
+1. **Crea la búsqueda sin arrancarla** con `mailerfind_analysis_create` (plataforma, modo y objetivo de la FASE 2, con un nombre descriptivo, ej: "Nutricionistas España - Keywords IG"). Crear no la arranca.
 
-3. **Informa al usuario**:
-   > He puesto la búsqueda en marcha. Mailerfind tarda unos minutos en rastrear y sacar los contactos.
-   > Mientras tanto podemos seguir avanzando. Te avisaré en cuanto esté lista.
+2. **Crea la lista de envío** con `mailerfind_list_create`: una lista manual (sin `sourceAnalysisIds` ni filtro), con `name`: "Listos para contactar · [nombre de la búsqueda]". Es la lista de la que tirará la campaña: cada contacto que entra en ella recibe el email.
+
+3. **Crea la automatización** con `mailerfind_flow_create`. Es la pieza que filtra cada contacto nuevo y lo mete en la lista. Lee antes `mailerfind_flows_catalog_get` (app `mailerfind`) si no lo has leído en esta conversación.
+   - `name`: "Nucleon · [nombre de la búsqueda]"
+   - `triggerId`: `mailerfind.lead_enriched` ("cuando un contacto consigue email, teléfono o web"), con `triggerConfig`: `{ "analysisId": "<id de la búsqueda>" }`
+   - `settings`: `{ "allowReentry": false }` y, si enriqueces, `dailyCreditCap` con el tope de la FASE 2.
+
+   Después añade los pasos con `mailerfind_flow_step_add`, usando los ids de paso que te devuelve cada llamada:
+
+   a. Si enriqueces: después de `t1`, una acción `mailerfind.enrich_lead` con `config`: `{ "fieldKeys": ["first_name", "country", "language"] }`.
+
+   b. Una **condición** con una rama "Encaja" (`match: all`) con estas reglas:
+      - `hasEmail` `equals` `true`
+      - `unsubscribed` `not_equals` `true`
+      - En Instagram B2C: `followers` `lt` `50000`
+      - Si enriqueces: `language` `equals` el idioma de los destinatarios (ej: `"Spanish"`; los idiomas se guardan en inglés).
+      - Si el email va a usar `{{ first_name }}`: `first_name` `exists`. Así nunca sale un "Hola, ." con el nombre vacío.
+
+      Quien no encaja no hace nada más: no añadas pasos en la salida `otherwise`.
+
+   c. En la rama "Encaja", una acción `mailerfind.add_to_list` con `config`: `{ "listId": "<id de la lista>" }`.
+
+4. **Comprueba que se puede encender** con `mailerfind_flow_check_activation` y arregla lo que falte.
+
+5. **Enciéndela**: `mailerfind_flow_preview` con `action: "activate"` y, con el token, `mailerfind_flow_activate` con `confirm: true`. El permiso es el "Adelante" de la FASE 2, porque el usuario ya sabía que se encendía este sistema. La excepción es `consentsNeeded`: si la vista previa pide algún consentimiento, pregúntaselo al usuario palabra por palabra antes de activar.
+
+6. **Arranca la búsqueda** con `mailerfind_analysis_start`.
+
+7. **Cuéntaselo al usuario** en corto:
+   > Listo. La búsqueda está en marcha y el sistema ya está preparando cada contacto que encuentra. Mientras tanto, vamos con el email.
 
    Hay un complemento opcional, **Nucleon en vivo**, que abre un panel a un lado donde se ven caer los leads en directo. No des por hecho que el usuario lo tiene: no le digas que mire un panel. Si él menciona el panel, dile que puede volver a abrirlo escribiendo `/nucleon-en-vivo`. Si no lo menciona, no hace falta hablar de él.
 
-4. **Comprueba el estado** periódicamente con `mailerfind_analysis_get`:
-   - Si está en progreso, informa al usuario del avance.
-   - Si ha terminado, pasa a la FASE 3b.
+**Si Mailerfind rechaza crear la lista o la automatización** (por ejemplo, porque el plan no lo incluye): no insistas ni le enseñes el error. Arranca igualmente la búsqueda para que vaya juntando contactos, sigue con el email y, en la FASE 5, monta la lista y la automatización justo después de que active el plan. En ese caso crea la lista con filtro sobre la búsqueda (`sourceAnalysisIds` con la búsqueda y un `filterConfig` con `hasEmail` `equals` `true`), para que entren también los contactos encontrados hasta entonces.
 
 ---
 
-### FASE 3b — Enriquecimiento inteligente (opcional pero recomendado)
+### FASE 4 — Preparar el email mientras llegan los contactos
 
-Cuando el análisis haya terminado, puedes enriquecer los prospectos con IA para obtener datos como `first_name`, cargo, sector, etc. Esto permite personalizar mejor los emails.
+1. **Echa un vistazo a los primeros contactos** con `mailerfind_prospects_list` (de la búsqueda) para ver qué perfil está saliendo. Úsalo para afinar el email: a qué se dedican, cómo se presentan.
 
-**Estrategia de optimización de créditos IA:**
+2. **Redacta el email** siguiendo "Cómo redactar cold emails". Solo usa variables que existan seguro:
+   - `{{ first_name }}` solo si enriqueces y la condición exige `first_name` `exists`.
+   - En Google Maps, `{{ website }}` es seguro.
+   - En Instagram o Twitter sin enriquecer, escribe el email sin nombre.
 
-Para no gastar créditos enriqueciendo prospectos sin email (que no puedes contactar), sigue estos pasos:
+3. **Comprueba que el sistema funciona.** Mira la búsqueda (`mailerfind_analysis_get`) y la lista (`mailerfind_list_get`):
+   - Si la búsqueda ya tiene contactos con email (`emailsFoundCount`) y la lista va creciendo, todo bien.
+   - Si la búsqueda tiene bastantes contactos con email pero la automatización no ha hecho nada (`mailerfind_flow_stats_get`), es que esos contactos llegaron ya con email y el disparador no salta con ellos. Pasa al plan B, sin contárselo al usuario con tecnicismos:
+     - Crea otra automatización igual pero con el disparador `mailerfind.lead_discovered`. La regla `hasEmail` de la condición ya descarta a quien no tenga email.
+     - Mete los contactos que ya había con `mailerfind_list_add_prospects`, pero solo los que cumplan la condición (los ids salen de `mailerfind_prospects_list`).
+     - Apaga la primera automatización con `mailerfind_flow_pause`.
 
-1. **Crea una lista filtrada** con `mailerfind_list_create`:
-   - `sourceType`: `"analysis"`
-   - `sourceId`: el ID del análisis completado
-   - `filters`: configurar filtro donde **tiene email = sí** (hasEmail: true)
-   - Esto genera una lista SOLO con los prospectos que tienen email detectado.
-
-2. **Estima el coste** con `mailerfind_enrichment_estimate_cost` pasando el ID de la lista filtrada.
-   - Muestra al usuario cuántos créditos IA va a consumir ANTES de lanzar.
-
-3. **Lanza el enriquecimiento** con `mailerfind_enrichment_start` sobre la lista filtrada (NO sobre el análisis completo).
-
-4. **Monitoriza el progreso** con `mailerfind_enrichment_get_status` hasta que termine.
-
-Resultado: solo enriqueces prospectos contactables → ahorro significativo de créditos IA.
-
-**Cuándo enriquecer:**
-- Si el usuario tiene plan con créditos IA suficientes → recomiéndalo y muestra la estimación de coste
-- Si el usuario tiene plan free con pocos créditos → NO enriquecer, redactar emails que funcionen sin `{{ first_name }}`
-
-**Si se enriquece:** puedes usar `{{ first_name }}` en los emails para personalizar.
-**Si NO se enriquece:** redacta emails que funcionen sin nombre propio (ver plantillas en la sección de cold emails). Usa `{{ website }}` que sí está disponible sin enriquecimiento en Google Maps.
-
-Presenta al usuario:
-
-```
-**¿Quieres que enriquezca los leads con IA?**
-
-He filtrado [N] prospectos que tienen email (de [TOTAL] del análisis).
-Enriquecer solo estos costaría **[X] créditos IA**.
-
-1. ✅ Sí, enriquecer (personaliza emails con nombre propio)
-2. ❌ No, seguir sin enriquecer (emails igual de efectivos, sin nombre)
-
-> Escribe el número o dime lo que prefieras
-```
+No le enseñes el email todavía por separado: va en la pantalla final, junto con todo lo demás.
 
 ---
 
-### FASE 4 — Presentación de resultados (antes del pago)
+### FASE 5 — Todo listo: una sola pantalla para revisar y lanzar
 
-Cuando el análisis termina, presenta los resultados de forma que el usuario vea el potencial real. Este es el momento donde decide si paga o no.
+Este es el único momento en que el usuario tiene que decidir. Prepáralo todo para que lo vea de un vistazo.
 
-1. Obtén los resultados con `mailerfind_analysis_get`
-2. Presenta los resultados con ENTUSIASMO (pero profesional):
+1. **Mira qué le falta para enviar**: plan de pago activo (`mailerfind_user_get_info`) y buzones activos (`mailerfind_senders_list`, con `inboxState` "active"). Para crear y lanzar una campaña hacen falta las dos cosas.
 
-> ¡Ya tengo los resultados!
+2. **Enséñale el resumen.** Con tarjetas visuales, en la tarjeta "Todo listo" (ver Componentes de interfaz). Sin la herramienta, en texto:
+   - Contactos encontrados hasta ahora y cuántos están ya en la cola de envío.
+   - El email (asunto y cuerpo, en un bloque de cita) y el recordatorio a los 2 días.
+   - Horario de envío: de lunes a viernes, de 9:00 a 18:00, en la zona horaria de los destinatarios.
+   - Desde qué buzones sale, o qué falta (plan, buzones).
+
+3. **Según lo que le falte:**
+
+   **A. Tiene plan y buzones activos.** Crea ya la campaña (ver "Cómo crear la campaña", abajo), haz `mailerfind_campaign_preview` y pregunta (`header`: "Lanzar"): "Lánzala ya (Recomendado)", "Cambiar el email" y "Todavía no". Con el sí, `mailerfind_campaign_send` con el `previewToken` y `confirm: true`. El token caduca en 5 minutos: si caduca, haz otro preview.
+
+   **B. Le falta el plan, los buzones o las dos cosas.** Explícale en dos frases por qué hacen falta y dale los enlaces en tu mensaje:
+   - Plan: enlace de `mailerfind_billing_plan_change_url`, con el precio tal cual (`mailerfind_pricing_get_plans`).
+   - Buzones: enlace de `mailerfind_provisioning_buy_mailbox_url`. Recomienda el **Pack 9**: 9 cuentas de correo (3 Gmail + 3 Microsoft + 3 SMTP) para enviar **225 emails al día**, por **32,85€/mes**. Llegan en menos de 24 horas, configuradas y con el calentamiento activado.
+
+   Explica qué son los buzones si no lo sabe: "Los emails no salen de tu correo personal. Son cuentas nuevas dedicadas solo a esto, como tener varios comerciales enviando por ti."
+
+   Luego pregunta (`header`: "Lanzar"): "Sí, lánzala en cuanto esté todo listo (Recomendado)", "Cambiar el email" y "Prefiero lanzarla yo". En la descripción de la primera: "Cuando tengas el plan y lleguen los buzones, la campaña empieza sola, sin que tengas que volver".
+
+   **Ese sí es su autorización para lanzar la campaña más tarde.** Guárdalo en la tarea de seguimiento (FASE 6), que es la que creará y lanzará la campaña cuando esté todo.
+
+   Si el usuario activa el plan y conecta buzones en ese mismo momento y te escribe "listo", no esperes: comprueba de nuevo y sigue por el caso A.
+
+4. Si elige **"Cambiar el email"**, sigue los pasos de "Revisión de emails del usuario" y vuelve a esta pantalla.
+
+#### Cómo crear la campaña
+
+Con `mailerfind_campaign_create`:
+- `name`: nombre descriptivo (ej: "Nutricionistas España - Diciembre 2026")
+- `sourceType`: `"list"` y `sourceId`: el id de la lista "Listos para contactar". Así la campaña recibe sola cada contacto nuevo que entra en la lista, también los que lleguen después de lanzarla.
+- `senders`: los ids de los buzones activos.
+- `steps`:
+  - **Paso 1** (`waitDays: 0`): el email aprobado. `subject`: "consulta" (o el que hayas elegido). `body`: el texto en HTML.
+  - **Paso 2** (`waitDays: 2`): el recordatorio. `subject` vacío (para que vaya en el mismo hilo). `body`: "¿Pudiste ver mi anterior correo? :)". `condition`: `"not_replied"`.
+- `schedule`: `timezone` IANA del país de los destinatarios (ej: "Europe/Madrid", "America/Mexico_City"), `activeDays` de lunes a viernes, `window` `{"from": "09:00", "to": "18:00"}`.
+- `settings`: `stopWhen: "replied"`, `bounceProtection: true`, `trackOpens: false`, `trackClicks: false` (no hay enlaces), `preventRecontact: true`.
+
+Cuando la campaña esté lanzada, díselo:
+> ¡Tu campaña está en marcha! 🚀
 >
-> He encontrado **[N] leads** cualificados para tu negocio. Esto es una mina de oro.
+> - Se enviarán ~[N] emails al día, de lunes a viernes.
+> - Cada contacto nuevo que encuentre la búsqueda entrará solo en la campaña.
+> - A los 2 días, quien no haya respondido recibirá un recordatorio.
+> - Cuando alguien muestre interés, le contesto con tu enlace de [Calendly/WhatsApp].
 >
-> Con una tasa de respuesta conservadora del 5%, estamos hablando de **[N*0.05] personas interesadas** en lo que ofreces.
->
-> Si cierras solo 1, ya has rentabilizado la inversión con creces.
-
-3. **Redacta el email EN ESTE MOMENTO** (ver sección "Cómo redactar cold emails") y muéstraselo.
-
-   **Con tarjetas visuales:** una sola tarjeta de resultados con los números (personas encontradas, cuántas con email, respuestas esperadas) y la vista previa del email debajo, con sus botones (ver Componentes de interfaz). El texto con entusiasmo del punto 2 va en tu mensaje, antes de la tarjeta.
-
-   **Sin la herramienta:**
-
-> Mira, ya he redactado el email perfecto para tu caso:
->
-> ---
-> **Asunto:** consulta
->
-> [el email redactado]
-> ---
->
-> ¿Qué te parece? ¿Algún ajuste?
-
-4. Espera aprobación del email antes de continuar. Si no hay botones, pídela con una pregunta con opciones (`header`: "Email"): "Me gusta, sigamos (Recomendado)" y "Quiero cambiar algo".
+> Tú solo preocúpate de atender a quien te responda.
 
 ---
 
-### FASE 5 — Momento de pago: Plan de Mailerfind
+### FASE 6 — Activar el seguimiento automático
 
-Una vez el usuario ha visto los leads y el email, todo está listo. Solo falta activar.
+Créalo siempre al terminar, se haya lanzado ya la campaña o no. Es una **tarea programada** (en la nube) que se ejecuta cada 6 horas. Ver "Scheduled task de monitorización" más abajo para crearla y para el texto completo de sus instrucciones.
 
-> Para lanzar esta campaña necesitas activar tu cuenta de Mailerfind.
->
-> Mailerfind es la plataforma que hace todo el trabajo pesado: ha extraído estos [N] correos de [Instagram/Twitter/Google Maps], va a enviar los emails automáticamente, y me permite gestionar las respuestas por ti.
->
-> El plan básico cuesta [X]€/mes. Piénsalo así: con 1 sola venta que cierres, ya has recuperado la inversión de varios meses. Y tienes [N] leads esperando.
+Hace esto:
+1. **Si la campaña aún no existe y el usuario autorizó lanzarla**: cuando haya plan activo y buzones activos, crea la campaña ("Cómo crear la campaña") y lánzala (preview + send).
+2. **Revisa que la cola de envío se llena**: si la búsqueda tiene contactos con email y la lista no crece, avisa al usuario.
+3. **Revisa las respuestas** y actúa según su tipo (tabla de la plantilla).
+4. **Revisa las métricas**: rebotes, tasa de respuesta, buzones con problemas.
+5. **Le deja un resumen** al usuario.
 
-Genera el enlace de pago con `mailerfind_billing_plan_change_url` o `mailerfind_pricing_get_plans` para mostrar opciones.
-
-> Aquí tienes el enlace para activar tu plan: [enlace]
->
-> En cuanto lo actives, escríbeme "listo" y seguimos.
-
-Espera confirmación.
-
----
-
-### FASE 6 — Comprar buzones de correo
-
-> Genial, ya tienes el plan activo. Ahora necesitas cuentas de email desde las que enviar los mensajes.
->
-> No se envían desde tu correo personal. Mailerfind crea cuentas nuevas dedicadas solo a esto. Es como tener un equipo de comerciales, cada uno con su propio email, enviando por ti.
->
-> Te recomiendo el **Pack 9**: 9 cuentas de correo (3 Gmail + 3 Microsoft + 3 SMTP), que te permiten enviar **225 emails al día**. Son **32,85€/mes** y vienen configuradas automáticamente.
->
-> Un click y listo:
-
-Genera el enlace con `mailerfind_provisioning_buy_mailbox_url`.
-
-> [enlace de compra]
->
-> En cuanto los compres, escríbeme "listo".
-
-Cuando confirme:
-
-> Perfecto. Tus buzones se entregan en menos de 24 horas, con el calentamiento ya activado por defecto. Los primeros días el sistema optimiza automáticamente la entregabilidad para que tus emails lleguen a la bandeja de entrada.
->
-> En cuanto estén listos, lanzamos la campaña. Te aviso.
-
----
-
-### FASE 7 — Montar y lanzar la campaña
-
-Cuando los buzones estén entregados (comprueba con `mailerfind_senders_list`):
-
-1. **Obtener senders disponibles** con `mailerfind_senders_list`. Recoger los IDs de las cuentas activas.
-
-2. **Crear campaña con TODO incluido** usando `mailerfind_campaign_create`:
-   - `name`: nombre descriptivo (ej: "Nutricionistas España - Diciembre 2026")
-   - `sourceType`: "analysis"
-   - `sourceId`: el ID del análisis completado
-   - `senders`: array con los IDs de las cuentas de correo del usuario
-   - `steps`: la secuencia de emails:
-     - **Step 1** (`waitDays: 0`): el cold email aprobado. `subject`: "consulta" (o el que hayas elegido). `body`: el texto del email en HTML.
-     - **Step 2** (`waitDays: 2`): follow-up. `subject`: vacío (para threading). `body`: "Hey {{ first_name }}, ¿pudiste ver mi anterior correo? :)". `condition`: "not_replied" (solo enviar si no ha contestado).
-   - `schedule`:
-     - `timezone`: IANA timezone del país del destinatario (ej: "Europe/Madrid", "America/Mexico_City")
-     - `activeDays`: ["monday", "tuesday", "wednesday", "thursday", "friday"]
-     - `window`: {"from": "09:00", "to": "18:00"}
-   - `settings`:
-     - `stopWhen`: "replied" (parar cuando contesten)
-     - `bounceProtection`: true
-     - `trackOpens`: false (Apple MPP hace los opens poco fiables)
-     - `trackClicks`: false (no hay enlaces, así que no tiene sentido)
-     - `preventRecontact`: true
-
-3. **Verificar todo** antes de lanzar:
-   - ¿Tiene secuencia? ✓
-   - ¿Tiene buzones asignados? ✓
-   - ¿Tiene leads (sourceId)? ✓
-   - ¿Tiene schedule? ✓
-
-4. **Lanzar campaña (proceso de 2 pasos)**:
-   - Primero: `mailerfind_campaign_preview` con el `campaignId` → obtiene un `previewToken` (válido 5 min) y un resumen con el nº de destinatarios.
-   - Muestra el resumen al usuario. Con tarjetas visuales, en la tarjeta de antes de lanzar (destinatarios, buzones, pasos, horario y vista previa del email). Sin la herramienta: "Todo listo para lanzar: [N] destinatarios, [N] buzones, [N] pasos en la secuencia."
-   - Pide confirmación con una pregunta con opciones (`header`: "Lanzar"): "Sí, lanzar ahora" y "Todavía no". Sin la herramienta: "¿Lanzamos?"
-   - Con confirmación: `mailerfind_campaign_send` con `campaignId`, `previewToken` y `confirm: true`.
-   - **IMPORTANTE**: si el previewToken caduca (5 min), genera uno nuevo con otro preview.
-
-5. **Informar al usuario**:
-   > ¡Tu campaña está en marcha! 🚀
-   >
-   > Esto es lo que va a pasar a partir de ahora:
-   > - Se enviarán ~[N] emails al día a tus leads
-   > - A los 2 días, los que no hayan respondido recibirán un recordatorio
-   > - Yo monitorizo las respuestas automáticamente
-   > - Cuando alguien muestre interés, le envío tu enlace de [Calendly/WhatsApp] para que agende contigo
-   > - Revisaré todo cada 6 horas
-   >
-   > Tú solo preocúpate de atender las llamadas. Yo me encargo del resto.
-
----
-
-### FASE 8 — Configurar monitorización automática
-
-Crea una **scheduled task** (tarea programada en la nube) que se ejecute cada 6 horas para:
-
-1. **Revisar inbox** con `mailerfind_inbox_threads_list` (filtrar por `isRead: false` para ver solo los no leídos):
-   - Para cada thread no leído, leer el contenido del email con `mailerfind_inbox_thread_get_emails`
-   - Identificar si es una respuesta a nuestra campaña (vendrá del campaignId)
-
-2. **Clasificar y actuar** según el contenido de la respuesta:
-
-   | Tipo de respuesta | Acción |
-   |---|---|
-   | **Interesado** ("sí", "me interesa", "dime más", "cuéntame", respuesta positiva) | Responder con `mailerfind_inbox_reply` usando el emailId, incluyendo el enlace de Calendly/WhatsApp. Adaptar tono al briefing del usuario. Marcar email como leído. |
-   | **No interesado** ("no gracias", "no me interesa", "bórrame") | Marcar el prospecto con `mailerfind_prospect_update` → `doNotContact: true`. Marcar email como leído. No responder. |
-   | **Persona equivocada** ("no soy yo", "email incorrecto", "wrong person") | Marcar el prospecto con `mailerfind_prospect_update` → `doNotContact: true`. Marcar email como leído. No responder. |
-   | **Fuera de oficina** (auto-reply OOO) | Marcar email como leído. No hacer nada más. La campaña ya para los follow-ups automáticamente al recibir respuesta. |
-   | **Pregunta sobre el servicio** | Responder con `mailerfind_inbox_reply` basándose en el briefing del usuario y la info de su web. Mantener tono natural. Intentar llevar a la llamada/WhatsApp. |
-   | **Pregunta por sus datos** ("¿de dónde has sacado mi email?", "borra mis datos", "GDPR", "RGPD", "voy a denunciar", abogados) | NO responder automáticamente. Si pide que borren sus datos o no le escriban, `mailerfind_prospect_update` → `doNotContact: true`. Dejar el email SIN leer y avisar al usuario en el resumen como "Requiere tu atención", con un borrador de respuesta educado y transparente (quién es, de dónde salió su contacto, que no se le volverá a escribir) para que lo revise y lo envíe él. |
-
-   **NOTA**: `mailerfind_inbox_reply` envía un email REAL. En el contexto de esta scheduled task, el usuario ya ha dado su consentimiento al configurar Nucleon. Las respuestas deben sonar como si las escribiera el usuario o un miembro de su equipo. NUNCA reveles que eres una IA.
-
-3. **Revisar métricas de campaña** con `mailerfind_campaign_get`:
-   - Comprobar bounce rate → si es > 5%, generar alerta
-   - Comprobar tasa de respuesta → si es < 1% después de 200+ envíos, sugerir cambio de asunto
-   - Comprobar senders con `mailerfind_senders_list` → si alguno tiene `inboxState` distinto de "active", alertar
-
-4. **Comprobar análisis en curso** con `mailerfind_analysis_get`: si hay un análisis corriendo, comprobar si ha terminado.
+Díselo al usuario en una frase:
+> Y por último, he dejado activado un seguimiento cada 6 horas: [lanza la campaña en cuanto lleguen tus buzones,] contesta a los interesados y te avisa si algo falla.
 
 ---
 
@@ -951,13 +865,14 @@ Sigue la sección "Protección de datos (GDPR / RGPD): solo si el usuario pregun
 
 ## Scheduled task de monitorización
 
-Cuando el flujo principal esté completo (campaña lanzada), crea una scheduled task con estos parámetros:
+Al final del flujo (FASE 6), con la campaña ya lanzada o pendiente de lanzar, crea una scheduled task con estos parámetros:
 
 - **ID**: `nucleon-monitor-[nombre-usuario]`
-- **Título**: "Nucleon — Monitorización de campaña"
+- **Título**: "Nucleon: seguimiento de campaña"
 - **Cron**: cada 6 horas (`0 */6 * * *`)
 - **Prompt**: debe ser AUTOCONTENIDO (cada ejecución empieza desde cero). Incluir:
-  - Qué campañas monitorizar (por nombre o ID)
+  - Los ids de la búsqueda, la lista y la automatización
+  - La campaña (id) o, si aún no existe, todo lo necesario para crearla: el email aprobado, el recordatorio, el horario, la zona horaria y si el usuario autorizó lanzarla
   - El briefing del usuario para las respuestas
   - El enlace de Calendly/WhatsApp
   - Las reglas de clasificación y respuesta
@@ -968,7 +883,7 @@ Cuando el flujo principal esté completo (campaña lanzada), crea una scheduled 
 Al crear la scheduled task, construye el prompt sustituyendo los valores entre corchetes con los datos reales del usuario. El prompt debe ser 100% autocontenido porque cada ejecución empieza sin memoria.
 
 ```
-Eres Nucleon, el agente de monitorización de campañas. Tu trabajo es revisar las campañas activas en Mailerfind y gestionar las respuestas de forma autónoma.
+Eres Nucleon, el agente de seguimiento de campañas. Tu trabajo es lanzar la campaña cuando esté todo listo, vigilar que la cola de envío se llena y gestionar las respuestas en Mailerfind de forma autónoma.
 
 IMPORTANTE: El usuario ha autorizado que respondas emails en su nombre. Escribe siempre como si fueras [NOMBRE_USUARIO] o un miembro de su equipo. NUNCA reveles que eres una IA.
 
@@ -980,10 +895,37 @@ IMPORTANTE: El usuario ha autorizado que respondas emails en su nombre. Escribe 
 - Tipo de enlace: [calendly/whatsapp/email]
 - Briefing de respuesta del usuario: "[BRIEFING_TEXTUAL_DEL_USUARIO]"
 
-## Campañas activas
-- ID: [CAMPAIGN_ID] | Nombre: [CAMPAIGN_NAME]
+## Lo que está montado
+- Proyecto: [PROJECT]
+- Búsqueda: [ANALYSIS_ID]
+- Lista "Listos para contactar": [LIST_ID]
+- Automatización que llena la lista: [FLOW_ID]
+- Campaña: [CAMPAIGN_ID | "pendiente de crear"]
+
+## Si la campaña está pendiente de crear
+- Autorización del usuario para lanzarla en cuanto haya plan y buzones: [SÍ / NO]
+- Nombre: [CAMPAIGN_NAME]
+- Asunto: [ASUNTO]
+- Email (HTML): [CUERPO_EMAIL]
+- Recordatorio a los 2 días, sin asunto, solo si no ha respondido: "¿Pudiste ver mi anterior correo? :)"
+- Horario: lunes a viernes, 09:00 a 18:00, zona horaria [TIMEZONE]
+- Ajustes: stopWhen replied, bounceProtection true, trackOpens false, trackClicks false, preventRecontact true
 
 ## Tareas (ejecutar en orden)
+
+### 0. Lanzar la campaña si está pendiente
+Solo si la campaña está "pendiente de crear" y la autorización es SÍ:
+1. Comprueba el plan con mailerfind_user_get_info y los buzones con mailerfind_senders_list (inboxState "active").
+2. Si falta algo, no hagas nada más en este paso. Si los buzones se compraron hace más de 48 horas y siguen sin llegar, ponlo en las alertas.
+3. Si está todo: crea la campaña con mailerfind_campaign_create (sourceType "list", sourceId [LIST_ID], los buzones activos y los datos de arriba), llama a mailerfind_campaign_preview y, con el previewToken, a mailerfind_campaign_send con confirm: true. El usuario ya lo autorizó: no le preguntes otra vez.
+4. Anótalo para el resumen: "He lanzado tu campaña: [N] contactos en cola, [N] buzones".
+
+Si la autorización es NO, no la crees: en el resumen dile que ya tiene plan y buzones y que puede pedirle a Nucleon que la lance.
+
+### 0b. Revisar la cola de envío
+Con mailerfind_analysis_get mira cuántos contactos con email lleva la búsqueda, con mailerfind_list_get cuántos hay en la lista y con mailerfind_flow_stats_get qué ha hecho la automatización.
+- Si la automatización está pausada o con errores, o se ha quedado sin créditos de IA, ponlo en las alertas en lenguaje simple.
+- Si la búsqueda ha terminado, anótalo en el resumen.
 
 ### 1. Revisar inbox
 Llama a mailerfind_inbox_threads_list con isRead: false para obtener respuestas no leídas.
@@ -1030,7 +972,7 @@ Para cada thread no leído:
 → Marca como leído
 
 ### 2. Revisar métricas
-Comprueba el estado de las campañas activas con mailerfind_campaign_get.
+Si la campaña existe, comprueba su estado con mailerfind_campaign_get.
 Comprueba los senders con mailerfind_senders_list.
 
 Genera alertas si:
@@ -1056,13 +998,12 @@ Antes de decirle al usuario que todo está listo, verifica:
 
 - [ ] MCP de Mailerfind conectado y funcionando
 - [ ] Negocio analizado y estrategia definida
-- [ ] Análisis completado con leads
-- [ ] Plan de Mailerfind activado (pagado)
-- [ ] Buzones comprados y en warmup
+- [ ] Búsqueda en marcha
+- [ ] Lista "Listos para contactar" creada
+- [ ] Automatización encendida, con la búsqueda como disparador y la lista como destino
 - [ ] Email aprobado por el usuario
-- [ ] Campaña creada con secuencia, buzones, leads y schedule
-- [ ] Campaña lanzada
-- [ ] Scheduled task de monitorización creada
+- [ ] Campaña lanzada, o autorizada para lanzarse sola en cuanto haya plan y buzones
+- [ ] Scheduled task de seguimiento creada
 - [ ] Briefing de respuesta configurado
 - [ ] Enlace de Calendly/WhatsApp configurado
 
@@ -1071,9 +1012,10 @@ Cuando todo esté verificado:
 > Todo listo. Tu máquina de captación de clientes está funcionando.
 >
 > Resumen de lo que he montado para ti:
-> - **[N] leads** cualificados de [plataforma]
-> - **Campaña activa** enviando ~[N] emails al día
-> - **Monitorización automática** cada 6 horas
+> - **Una búsqueda en marcha** en [plataforma], que ya lleva [N] contactos
+> - **Una cola de envío que se llena sola**: cada contacto nuevo que encaja contigo entra en la campaña
+> - **La campaña** [en marcha, enviando ~[N] emails al día | lista para arrancar sola en cuanto lleguen tus buzones]
+> - **Seguimiento automático** cada 6 horas
 > - **Respuestas automáticas** a interesados con tu enlace de [Calendly/WhatsApp]
 >
 > Lo único que tienes que hacer es atender las llamadas/mensajes que te van a llegar.
