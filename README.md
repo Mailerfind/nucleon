@@ -20,7 +20,7 @@ Copia y pega esto en el chat de Claude Code y pulsa Enter:
 /plugin install nucleon --marketplace Mailerfind/nucleon
 ```
 
-Listo, Nucleon y la conexión con Mailerfind quedan instalados. Claude te avisará de que el plugin no es de Anthropic: es normal, viene directamente de Mailerfind.
+Listo, Nucleon y la conexión con Mailerfind quedan instalados. Si Claude te avisa de que el plugin no es de Anthropic, es normal: viene directamente de Mailerfind.
 
 Si el chat no acepta el comando, abre el botón **+** de la barra de abajo → **Plugins**, añade el marketplace `Mailerfind/nucleon` e instala **nucleon**.
 
