@@ -20,23 +20,13 @@ Copia y pega esto en el chat de Claude Code y pulsa Enter:
 /plugin install nucleon --marketplace Mailerfind/nucleon
 ```
 
-Listo, Nucleon y la conexión con Mailerfind quedan instalados. Si Claude te avisa de que el plugin no es de Anthropic, es normal: viene directamente de Mailerfind.
+Listo, Nucleon, la conexión con Mailerfind y el panel en vivo quedan instalados. Si Claude te avisa de que el plugin no es de Anthropic, es normal: viene directamente de Mailerfind.
 
 Si el chat no acepta el comando, abre el botón **+** de la barra de abajo → **Plugins**, añade el marketplace `Mailerfind/nucleon` e instala **nucleon**.
 
 Necesitas Claude Code, que viene incluido en los planes de pago de Claude (Pro o superior). El plan gratuito no lo incluye.
 
-### 3. Opcional: el panel en vivo
-
-Con el complemento **Nucleon en vivo** ves caer los leads en directo en un panel a un lado de Claude mientras Mailerfind los busca. Se instala desde el marketplace `Mailerfind/nucleon`: búscalo como **nucleon-en-vivo**, o en la terminal:
-
-```
-/plugin install nucleon-en-vivo --marketplace Mailerfind/nucleon
-```
-
-Para verlo funcionar sin cuenta de Mailerfind: `/nucleon-en-vivo demo` (datos de ejemplo).
-
-### 4. Empieza
+### 3. Empieza
 
 Escribe en el chat:
 
@@ -45,6 +35,15 @@ Escribe en el chat:
 ```
 
 Nucleon te guiará paso a paso, incluido crear tu cuenta gratuita de Mailerfind.
+
+---
+
+## El panel en vivo
+
+Cuando Nucleon lanza la búsqueda, se abre un panel a un lado de Claude donde ves caer los leads en tiempo real: cuántos ha encontrado, cuántos tienen email y teléfono, y la lista de cada perfil. Los emails se muestran ocultos en parte.
+
+- Para volver a abrirlo: `/nucleon-en-vivo`
+- Para ver cómo funciona sin cuenta de Mailerfind: `/nucleon-en-vivo demo` (datos de ejemplo)
 
 ---
 
@@ -60,12 +59,7 @@ Mejoramos Nucleon a menudo. Para recibir cada mejora sin hacer nada:
 
 ## Qué hay en este repositorio
 
-| Carpeta | Qué es |
-|---|---|
-| [`plugins/nucleon`](plugins/nucleon) | El agente y el conector de Mailerfind |
-| [`plugins/nucleon-en-vivo`](plugins/nucleon-en-vivo) | El panel en vivo (opcional) |
-
-Cada carpeta tiene su README con lo que instala y qué datos usa.
+El plugin está en [`plugins/nucleon`](plugins/nucleon). Su README explica lo que instala y qué datos usa.
 
 ---
 

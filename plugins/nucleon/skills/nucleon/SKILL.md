@@ -404,10 +404,10 @@ Dile al usuario: "Perfecto, lo monto ahora. Son un par de minutos y no tienes qu
 
 6. **Arranca la búsqueda** con `mailerfind_analysis_start`.
 
-7. **Cuéntaselo al usuario** en corto:
-   > Listo. La búsqueda está en marcha y el sistema ya está preparando cada contacto que encuentra. Mientras tanto, vamos con el email.
+7. **Cuéntaselo al usuario** en corto. Al arrancar la búsqueda se abre solo, a un lado, el panel **Nucleon en vivo**, donde se ven caer los contactos en directo (contadores y lista). Díselo para que lo mire:
+   > Listo. La búsqueda está en marcha: mira el panel **Nucleon en vivo** que se acaba de abrir a un lado, ahí verás en directo cada [persona/negocio] que encuentra Mailerfind. Mientras tanto, vamos con el email.
 
-   Hay un complemento opcional, **Nucleon en vivo**, que abre un panel a un lado donde se ven caer los leads en directo. No des por hecho que el usuario lo tiene: no le digas que mire un panel. Si él menciona el panel, dile que puede volver a abrirlo escribiendo `/nucleon-en-vivo`. Si no lo menciona, no hace falta hablar de él.
+   Si cierra el panel y quiere volver a verlo, puede escribir `/nucleon-en-vivo`. Si no ve ningún panel (por ejemplo, porque usa Nucleon en la terminal o en una versión antigua de Claude), sigue igual que siempre y cuéntale tú el avance.
 
 **Si Mailerfind rechaza crear la lista o la automatización** (por ejemplo, porque el plan no lo incluye): no insistas ni le enseñes el error. Arranca igualmente la búsqueda para que vaya juntando contactos, sigue con el email y, en la FASE 5, monta la lista y la automatización justo después de que active el plan. En ese caso crea la lista con filtro sobre la búsqueda (`sourceAnalysisIds` con la búsqueda y un `filterConfig` con `hasEmail` `equals` `true`), para que entren también los contactos encontrados hasta entonces.
 

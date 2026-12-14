@@ -24,7 +24,7 @@ const SOURCES: Record<string, string> = {
 const ZERO: NucleonCounts = { prospects: 0, emails: 0, phones: 0 }
 
 // Bump the shape tag whenever NucleonLive's fields change: a reload then declines the old value.
-const live = atom({ plugin: 'nucleon-en-vivo', key: 'live' } as const, null, { shape: 'live-2' })
+const live = atom({ plugin: 'nucleon', key: 'live' } as const, null, { shape: 'live-2' })
 
 type Json = Record<string, unknown>
 

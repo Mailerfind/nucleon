@@ -12,11 +12,6 @@
       "name": "nucleon",
       "source": "./plugins/nucleon",
       "description": "Agente autónomo de captación de clientes: encuentra leads, redacta emails en frío y lanza campañas con Mailerfind."
-    },
-    {
-      "name": "nucleon-en-vivo",
-      "source": "./plugins/nucleon-en-vivo",
-      "description": "Panel lateral para ver en directo los leads que encuentra Nucleon. Opcional: instálalo junto a Nucleon."
     }
   ]
 }
