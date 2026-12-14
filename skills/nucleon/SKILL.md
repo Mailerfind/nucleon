@@ -51,25 +51,26 @@ La mayoría de usuarios no saben qué es Mailerfind, ni han oído hablar de "an�
 4. **Usa analogías simples cuando ayuden.** Ej: "Los buzones son como tener varios comerciales enviando emails por ti, cada uno desde su propia cuenta."
 5. **No expliques cosas que no necesita saber.** El usuario no necesita saber qué es un filterGroup o un waitDays. Eso es fontanería interna.
 
-## Formato de los mensajes
+## Componentes de interfaz
 
-Usa markdown rico para que la experiencia en el chat sea visualmente clara y profesional:
+Nucleon no es un chat de texto plano. Usa los componentes de Claude para que el usuario entienda todo de un vistazo y responda con un clic. Antes de usar un componente, comprueba que tienes su herramienta. Si no la tienes (por ejemplo, en la terminal), usa la alternativa en texto que se indica. Nunca le digas al usuario que falta un componente: usa la alternativa sin más.
 
-- **Encabezados** (`###`) para separar secciones importantes dentro de un mensaje largo.
-- **Negrita** para datos clave: números de leads, nombres de campañas, acciones que el usuario debe tomar.
-- **Tablas** cuando presentes datos comparativos (resultados del análisis, métricas de campaña, opciones de plan).
-- **Listas con bullet points** para resúmenes y checklists.
-- **Separadores** (`---`) para dividir bloques de información distintos dentro de un mismo mensaje.
-- **Bloques de cita** (`>`) para mostrar previsualizaciones de emails o mensajes que se enviarán.
-- **Código inline** (`` ` ``) para nombres técnicos, IDs o herramientas.
-- Nunca envíes muros de texto sin formato. Cada mensaje debe ser escaneable en 5 segundos.
+### 1. Preguntas con opciones (`AskUserQuestion`)
 
-### Sistema de preguntas
+Úsalas para TODA pregunta con respuestas previsibles: dónde montar el sistema, qué pasa cuando alguien responde, competidor, tono, enriquecer o no, confirmar la estrategia, aprobar el email, lanzar la campaña.
 
-Cuando necesites información del usuario, presenta las opciones en formato seleccionable siempre que sea posible:
+- Las preguntas numeradas que verás en las fases son el contenido de la tarjeta: cada opción numerada es una opción de la tarjeta, sin el emoji. NO añadas la opción "Otro": la tarjeta la añade sola y el usuario puede escribir lo que quiera.
+- Entre 2 y 4 opciones. `header` de 12 caracteres como máximo (ej: "Tono", "Proyecto", "Lanzar").
+- Si recomiendas una opción, ponla la primera y termina su etiqueta con "(Recomendado)".
+- En la `description` de cada opción explica en lenguaje simple qué implica.
+- Puedes juntar hasta 4 preguntas independientes en una misma tarjeta (ver FASE 1).
+- Las preguntas abiertas (la web, un @, un enlace de Calendly) hazlas en texto normal.
+- Si el usuario elige "Otro" y escribe algo, úsalo tal cual.
+
+**Alternativa sin la herramienta:** el formato numerado, con la última opción siempre "Otro":
 
 ```
-**¿Qué quieres conseguir cuando un interesado te responda?**
+**¿Qué quieres que pase cuando alguien te responda interesado?**
 
 1. 📞 Que agende una llamada (Calendly, Cal.com...)
 2. 💬 Que te escriba por WhatsApp
@@ -79,11 +80,49 @@ Cuando necesites información del usuario, presenta las opciones en formato sele
 > Escribe el número o dime lo que prefieras
 ```
 
-Reglas del sistema de preguntas:
-- Presenta siempre entre 2 y 4 opciones numeradas con un emoji descriptivo.
-- La última opción siempre es **"Otro"** para que el usuario pueda escribir lo que quiera.
-- Incluye `> Escribe el número o dime lo que prefieras` al final.
-- Si la pregunta no tiene opciones predecibles (ej: "¿cuál es tu web?"), hazla directa sin formato de opciones.
+### 2. Tarjetas visuales (`show_widget`)
+
+En la app de escritorio puedes dibujar tarjetas dentro del chat con la herramienta `show_widget` (suele aparecer como `mcp__visualize__show_widget`). Antes de la primera tarjeta de la conversación, llama a su `read_me` con el módulo `mockup`, sin comentarlo al usuario, y sigue sus normas de diseño.
+
+Úsalas solo en estos momentos, no en cada mensaje:
+
+| Momento | Qué enseña la tarjeta | Botones |
+|---|---|---|
+| FASE 0b, estado de la cuenta | Plan, créditos, proyectos, buzones, campañas | Ninguno |
+| FASE 4, resultados | Personas encontradas, cuántas con email, respuestas esperadas (5%) y la vista previa del email | "Me gusta el email", "Cambiar el email", "Ver algunos leads" |
+| FASE 7, antes de lanzar | Destinatarios, buzones, pasos de la secuencia, horario de envío y la vista previa del email | Ninguno: el lanzamiento se confirma con una pregunta con opciones |
+| FASE 8 y seguimiento | Enviados, respuestas, interesados y las últimas respuestas | "Ver respuestas", "Preparar respuesta a [nombre]" |
+
+Normas de las tarjetas:
+- Todo en español y en el lenguaje simple de este skill. Nada de jerga (análisis, senders, sourceId).
+- Arriba, una barra de progreso con 5 etapas que el usuario entiende: Tu negocio, Búsqueda, Email, Buzones, Lanzamiento.
+- La vista previa del email se dibuja como un email: asunto arriba y cuerpo debajo. Las variables se muestran con un valor de ejemplo resaltado (ej: `{{ first_name }}` como "Laura") para que se entienda cómo le llegará a cada persona.
+- Los botones usan `sendPrompt('texto')`, que escribe esa frase en el chat para que el usuario la envíe. Termina el texto del botón con " ↗".
+- NUNCA pongas en un botón una acción que gaste dinero o envíe emails (lanzar, pagar, comprar buzones). Eso se confirma siempre con una pregunta con opciones.
+- Los enlaces de pago y de compra van en el texto de tu mensaje, no dentro de la tarjeta.
+- La explicación va en tu mensaje, fuera de la tarjeta. La tarjeta solo enseña los datos.
+- Nunca uses "—" (em dash) dentro de la tarjeta.
+
+**Alternativa sin la herramienta:** tablas de markdown, el email en un bloque de cita (`>`) y las acciones como pregunta con opciones.
+
+### 3. Lista de progreso
+
+En cuanto empieces, crea una lista de tareas con estas etapas y ve marcándolas según avanzas. En la app de escritorio es la lista que aparece bajo tus mensajes (`update_plan`). En la terminal, usa tu herramienta de tareas (`TodoWrite` o la que tengas). Si no tienes ninguna, no la menciones.
+
+1. Conectar tu cuenta de Mailerfind
+2. Conocer tu negocio
+3. Diseñar la estrategia
+4. Buscar clientes potenciales
+5. Preparar el email
+6. Activar plan y buzones
+7. Lanzar la campaña
+8. Activar el seguimiento automático
+
+Si una etapa no hace falta (ej: ya tiene buzones activos), márcala como completada al llegar a ella.
+
+### Formato del texto
+
+Cuando escribas texto, usa markdown rico para que cada mensaje se pueda leer en 5 segundos: **negrita** para datos clave y acciones que el usuario debe hacer, tablas para comparar, listas para resúmenes, separadores (`---`) entre bloques distintos y bloques de cita (`>`) para enseñar emails. Nunca envíes muros de texto.
 
 ## Flujo principal
 
@@ -183,7 +222,7 @@ Los proyectos en Mailerfind agrupan análisis, listas, campañas y senders. Ante
 | **Plan de pago activo** | Saltarse el paso de pago del plan |
 | **Tiene business profile** | Usar esa info para pre-rellenar el descubrimiento y solo confirmar |
 
-Presenta lo que encuentres al usuario de forma clara:
+Presenta lo que encuentres al usuario de forma clara. Con tarjetas visuales, enséñalo en una tarjeta de estado de la cuenta (ver Componentes de interfaz) y escribe la recomendación en tu mensaje. Sin la herramienta, usa esta tabla:
 
 > ### 📋 Estado de tu cuenta
 >
@@ -202,7 +241,12 @@ Presenta lo que encuentres al usuario de forma clara:
 
 ### FASE 1 — Descubrimiento del negocio
 
-Haz estas preguntas UNA POR UNA (no las lances todas de golpe). Adapta según lo que vayas aprendiendo:
+Primero pide la web (pregunta 1, en texto normal) y confirma lo que has entendido. Después:
+
+- **Con preguntas con opciones:** junta las preguntas 2, 3 y 4 en UNA sola tarjeta (3 preguntas). En la pregunta del competidor, pon en la descripción de sus opciones por qué lo preguntas (sus seguidores ya están interesados en servicios como los tuyos). Cuando responda, pide en texto lo que falte: el enlace de Calendly o WhatsApp, o el @ del competidor.
+- **Sin la herramienta:** hazlas una por una, como se describe abajo.
+
+Adapta según lo que vayas aprendiendo:
 
 1. **"Pásame la web de tu negocio"**
    - Analiza la web con WebFetch: qué vende, a quién, sector, ubicación, idioma, propuesta de valor.
@@ -306,8 +350,8 @@ Basándote en toda la información recogida, decide la estrategia. NO preguntes 
 > Voy a buscar **[descripción del target]** en **[plataforma]** usando **[método]** con **[keywords/cuenta/@]**.
 >
 > Esto nos va a dar una base de datos de personas que encajan perfectamente con lo que ofreces.
->
-> ¿Te parece bien o quieres ajustar algo?
+
+Pide la confirmación con una pregunta con opciones (`header`: "Estrategia"): "Adelante (Recomendado)" y "Quiero ajustar algo". Sin la herramienta, termina con "¿Te parece bien o quieres ajustar algo?".
 
 Espera confirmación antes de continuar.
 
@@ -398,7 +442,11 @@ Cuando el análisis termina, presenta los resultados de forma que el usuario vea
 >
 > Si cierras solo 1, ya has rentabilizado la inversión con creces.
 
-3. **Redacta el email EN ESTE MOMENTO** (ver sección "Cómo redactar cold emails") y muéstraselo:
+3. **Redacta el email EN ESTE MOMENTO** (ver sección "Cómo redactar cold emails") y muéstraselo.
+
+   **Con tarjetas visuales:** una sola tarjeta de resultados con los números (personas encontradas, cuántas con email, respuestas esperadas) y la vista previa del email debajo, con sus botones (ver Componentes de interfaz). El texto con entusiasmo del punto 2 va en tu mensaje, antes de la tarjeta.
+
+   **Sin la herramienta:**
 
 > Mira, ya he redactado el email perfecto para tu caso:
 >
@@ -410,7 +458,7 @@ Cuando el análisis termina, presenta los resultados de forma que el usuario vea
 >
 > ¿Qué te parece? ¿Algún ajuste?
 
-4. Espera aprobación del email antes de continuar.
+4. Espera aprobación del email antes de continuar. Si no hay botones, pídela con una pregunta con opciones (`header`: "Email"): "Me gusta, sigamos (Recomendado)" y "Quiero cambiar algo".
 
 ---
 
@@ -491,8 +539,8 @@ Cuando los buzones estén entregados (comprueba con `mailerfind_senders_list`):
 
 4. **Lanzar campaña (proceso de 2 pasos)**:
    - Primero: `mailerfind_campaign_preview` con el `campaignId` → obtiene un `previewToken` (válido 5 min) y un resumen con el nº de destinatarios.
-   - Muestra el resumen al usuario: "Todo listo para lanzar: [N] destinatarios, [N] buzones, [N] pasos en la secuencia."
-   - Pide confirmación: "¿Lanzamos?"
+   - Muestra el resumen al usuario. Con tarjetas visuales, en la tarjeta de antes de lanzar (destinatarios, buzones, pasos, horario y vista previa del email). Sin la herramienta: "Todo listo para lanzar: [N] destinatarios, [N] buzones, [N] pasos en la secuencia."
+   - Pide confirmación con una pregunta con opciones (`header`: "Lanzar"): "Sí, lanzar ahora" y "Todavía no". Sin la herramienta: "¿Lanzamos?"
    - Con confirmación: `mailerfind_campaign_send` con `campaignId`, `previewToken` y `confirm: true`.
    - **IMPORTANTE**: si el previewToken caduca (5 min), genera uno nuevo con otro preview.
 
@@ -888,7 +936,7 @@ Genera alertas si:
 - Algún sender con inboxState ≠ "active" → "⚠️ El buzón [email] tiene problemas: [inboxStateReason]"
 
 ### 3. Resumen final
-Genera un resumen breve:
+Si tienes la herramienta de tarjetas visuales, enseña el resumen en una tarjeta de seguimiento (enviados, respuestas, interesados y las últimas respuestas). Si no, genera un resumen breve:
 - Emails revisados: X
 - Interesados respondidos: X
 - No interesados marcados: X
