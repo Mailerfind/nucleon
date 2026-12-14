@@ -7,6 +7,7 @@
   },
   "homepage": "https://github.com/Mailerfind/nucleon",
   "repository": "https://github.com/Mailerfind/nucleon",
+  "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://mailerfind.com/privacy-policy/",
   "termsOfServiceUrl": "https://mailerfind.com/terms-and-conditions/",
