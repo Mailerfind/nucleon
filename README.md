@@ -12,13 +12,17 @@ Nucleon analiza tu negocio, encuentra clientes potenciales, redacta emails perso
 
 Si no lo tienes, descárgalo gratis en [claude.ai/download](https://claude.ai/download).
 
-### 2. Copia y pega esto en el chat
+### 2. Instala Nucleon
+
+**En la app de escritorio:** pulsa el botón **+** de la barra de abajo, entra en **Plugins**, busca **Nucleon** y pulsa **Instalar**. Si no aparece, añade el marketplace `Mailerfind/nucleon` desde ese mismo menú y vuelve a buscarlo.
+
+**En la terminal:** copia y pega esto en el chat y pulsa Enter.
 
 ```
 /plugin install nucleon --marketplace Mailerfind/nucleon
 ```
 
-Pulsa Enter. Listo, Nucleon y la conexión con Mailerfind quedan instalados.
+Listo, Nucleon y la conexión con Mailerfind quedan instalados.
 
 ### 3. Empieza
 
@@ -29,16 +33,6 @@ Escribe en el chat:
 ```
 
 Nucleon te guiará paso a paso, incluido crear tu cuenta gratuita de Mailerfind.
-
----
-
-## Otra forma: arrastrar un archivo
-
-Si prefieres no escribir comandos:
-
-1. [**Descarga nucleon.zip**](https://github.com/Mailerfind/nucleon/releases/latest/download/nucleon.zip)
-2. Arrástralo al chat de Claude Code
-3. Nucleon arranca solo
 
 ---
 
@@ -67,6 +61,16 @@ Cuando Nucleon lanza la búsqueda, se abre un panel a un lado de Claude donde ve
 
 - Para volver a abrirlo: `/nucleon-en-vivo`
 - Para ver cómo funciona sin cuenta de Mailerfind: `/nucleon-en-vivo demo` (datos de ejemplo)
+
+## Qué instala y qué datos usa
+
+Nucleon tiene tres piezas, todas con el código a la vista en este repositorio:
+
+- **Las instrucciones del agente** (`skills/nucleon/SKILL.md`): cómo analiza tu negocio, redacta los emails y gestiona la campaña. Lee la web que tú le das y, si hace falta, los artículos de ayuda de `help.mailerfind.com`. No descarga instrucciones de internet. Al lanzar la campaña crea una tarea programada que revisa las respuestas cada 6 horas.
+- **El conector de Mailerfind** (`.mcp.json`): un servidor MCP remoto en `https://mcp.mailerfind.com/mcp`. Inicias sesión con tu cuenta de Mailerfind (OAuth) y Nucleon solo puede hacer lo que esa cuenta permite. Las búsquedas, campañas y emails se hacen en Mailerfind, bajo su [política de privacidad](https://mailerfind.com/privacy-policy/) y sus [términos](https://mailerfind.com/terms-and-conditions/).
+- **El panel en vivo** (`hooks/register.tsx`): mientras una búsqueda está en marcha, consulta cada pocos segundos a ese mismo conector cuántos contactos lleva y cuáles son los últimos, y los dibuja en el panel. No envía datos a ningún otro sitio, no guarda nada fuera de la sesión y deja de consultar cuando la búsqueda termina. El modo demostración no se conecta a nada.
+
+Nucleon no lee ni cambia los archivos de tu ordenador, ni toca tus permisos o ajustes de Claude.
 
 ## Requisitos
 
