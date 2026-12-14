@@ -56,10 +56,17 @@ Mejoramos Nucleon a menudo. Para recibir cada mejora sin hacer nada:
 
 - Analiza tu negocio y tu cliente ideal
 - Busca personas o negocios que encajan con tu oferta
-- Extrae sus datos de contacto
+- Extrae sus datos de contacto, y te enseña en directo cada lead que encuentra en el panel **Nucleon en vivo**
 - Redacta emails personalizados que generan respuestas
 - Lanza la campaña de forma automática
 - Responde a los interesados por ti mientras duermes
+
+## El panel en vivo
+
+Cuando Nucleon lanza la búsqueda, se abre un panel a un lado de Claude donde ves caer los leads en tiempo real: cuántos ha encontrado, cuántos tienen email y teléfono, y la lista de cada perfil. Los emails se muestran ocultos en parte para proteger los datos de cada persona.
+
+- Para volver a abrirlo: `/nucleon-en-vivo`
+- Para ver cómo funciona sin cuenta de Mailerfind: `/nucleon-en-vivo demo` (datos de ejemplo)
 
 ## Requisitos
 
