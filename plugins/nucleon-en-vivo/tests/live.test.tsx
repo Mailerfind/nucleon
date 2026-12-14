@@ -6,7 +6,7 @@ import { maskEmail, toLead } from '../hooks/register'
 const START = 'mcp__plugin_nucleon_mailerfind__mailerfind_analysis_start'
 
 const PANE = {
-  plugin: 'nucleon',
+  plugin: 'nucleon-en-vivo',
   component: 'Pane',
   requestId: 'nucleon-en-vivo',
   props: {

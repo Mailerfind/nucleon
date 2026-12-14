@@ -32,6 +32,6 @@ export type NucleonLive = {
 
 declare module 'claude-code' {
   interface PluginState {
-    nucleon: { live: Shaped<NucleonLive | null> }
+    'nucleon-en-vivo': { live: Shaped<NucleonLive | null> }
   }
 }

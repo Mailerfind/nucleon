@@ -370,11 +370,11 @@ Explica al usuario qué va a pasar:
 
 2. **Lanza el análisis** con `mailerfind_analysis_start`
 
-3. **Informa al usuario**. Al lanzar el análisis se abre solo, a un lado, el panel **"Nucleon en vivo"**, donde el usuario ve en directo cómo caen los leads (contadores y lista). Díselo para que lo mire:
-   > He lanzado el análisis. Mira el panel **Nucleon en vivo** que se acaba de abrir a un lado: ahí verás en directo cada [persona/negocio] que encuentra Mailerfind.
-   > Mientras tanto podemos seguir avanzando. Te avisaré en cuanto esté listo.
+3. **Informa al usuario**:
+   > He puesto la búsqueda en marcha. Mailerfind tarda unos minutos en rastrear y sacar los contactos.
+   > Mientras tanto podemos seguir avanzando. Te avisaré en cuanto esté lista.
 
-   Si el usuario cierra el panel y quiere volver a verlo, puede escribir `/nucleon-en-vivo`. Si no ve ningún panel (por ejemplo, porque usa Nucleon como skill suelta y no como plugin), sigue igual que siempre e infórmale tú del avance.
+   Hay un complemento opcional, **Nucleon en vivo**, que abre un panel a un lado donde se ven caer los leads en directo. No des por hecho que el usuario lo tiene: no le digas que mire un panel. Si él menciona el panel, dile que puede volver a abrirlo escribiendo `/nucleon-en-vivo`. Si no lo menciona, no hace falta hablar de él.
 
 4. **Comprueba el estado** periódicamente con `mailerfind_analysis_get`:
    - Si está en progreso, informa al usuario del avance.
