@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar Nucleon · Documentación</title>
+<meta name="description" content="Cómo instalar Nucleon, el agente de captación de clientes de Mailerfind, en la app de escritorio de Claude.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2a4e; --text:#5b647d; --muted:#8a93a8;
+  --blue:#3f7bfa; --blue-soft:#eef3ff; --blue-line:#d9e5fe;
+  --line:#e7ebf3; --soft:#f7f9fd;
+  --green:#12a150;
+  --amber-soft:#fff8eb; --amber-line:#fbe3b6;
+  --mono:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.7;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+b,strong{color:var(--ink);font-weight:600}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.25}
+code{font-family:var(--mono);font-size:.86em;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.kbd{font-size:.85em;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;white-space:nowrap}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:30;height:60px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{height:100%;max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:600;font-size:15px}
+.brand:hover{text-decoration:none}
+.brand img{height:21px;width:auto;display:block}
+.brand .sep{width:1px;height:18px;background:var(--line)}
+.top-links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+.top-links a{color:var(--text)}
+.top-links a:hover{color:var(--ink);text-decoration:none}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:5px;padding:6px 10px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+
+/* Tres columnas */
+.layout{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr) 220px}
+.nav{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-right:1px solid var(--line);padding:28px 20px 40px 24px;font-size:14px}
+.nav h4{margin:22px 0 6px;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.nav h4:first-child{margin-top:0}
+.nav a{display:block;color:var(--text);padding:5px 10px;border-radius:5px;margin-left:-10px}
+.nav a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+.nav a.on{background:var(--blue-soft);color:var(--blue);font-weight:500}
+.content{padding:40px 56px 96px;max-width:820px;width:100%;justify-self:center}
+.toc{position:sticky;top:60px;height:calc(100vh - 60px);padding:40px 24px;font-size:13px}
+.toc p{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--ink)}
+.toc a{display:block;color:var(--muted);padding:4px 0 4px 12px;border-left:1px solid var(--line)}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--blue);border-left-color:var(--blue)}
+
+/* Contenido */
+.crumb{font-size:13px;color:var(--blue);font-weight:500;margin-bottom:10px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.015em;margin-bottom:12px}
+.intro{font-size:17px;margin:0 0 28px}
+section{margin-top:52px}
+h2{font-size:23px;font-weight:600;letter-spacing:-.01em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+h3{font-size:16.5px;font-weight:600;margin-bottom:4px}
+p{margin:0 0 14px}
+ul.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li{margin:4px 0}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 0}
+
+/* Avisos */
+.callout{display:flex;gap:12px;border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:8px;padding:13px 16px;margin:16px 0;font-size:14.5px;color:var(--ink)}
+.callout.warn{border-color:var(--amber-line);background:var(--amber-soft)}
+.callout svg{flex:none;width:18px;height:18px;margin-top:2px}
+.callout p{margin:0}
+
+/* Pasos */
+.steps{counter-reset:s;margin:8px 0 0}
+.st{position:relative;padding:0 0 34px 46px}
+.st::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:13px;display:grid;place-items:center}
+.st::after{content:"";position:absolute;left:14px;top:36px;bottom:6px;width:1px;background:var(--line)}
+.st:last-child{padding-bottom:6px}
+.st:last-child::after{display:none}
+.st h3{padding-top:2px}
+.st p{margin:4px 0 12px}
+
+/* Capturas */
+.shot{margin:14px 0 4px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--soft)}
+
+/* Bloques de código */
+.code{margin:12px 0;border:1px solid #1f2b4a;border-radius:8px;background:#0f1a33;overflow:hidden}
+.code .h{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 14px;border-bottom:1px solid #22304f;font-size:12px;color:#93a3c8}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 var(--mono);color:#e6ecff}
+.code pre b{color:#8fb3ff;font-weight:500}
+.copy{font:500 12px Inter,sans-serif;color:#dbe4ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 10px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.16)}
+.copy.done{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Tablas */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14.5px;margin:6px 0 14px}
+.tbl th{background:var(--soft);text-align:left;color:var(--ink);font-weight:600;font-size:13px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{width:38%;color:var(--ink)}
+
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot a{color:var(--muted)}
+
+@media (max-width:1200px){
+  .layout{grid-template-columns:240px minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .nav{display:none;position:fixed;top:60px;left:0;right:0;height:auto;max-height:calc(100vh - 60px);background:#fff;border-right:0;border-bottom:1px solid var(--line);z-index:25;box-shadow:0 12px 24px -12px rgba(28,42,78,.18)}
+  .nav.open{display:block}
+  .menu{display:block}
+  .top-links{display:none}
+  .content{padding:28px 20px 72px}
+  h1{font-size:28px}
+  .intro{font-size:16px}
+  .st{padding-left:0}
+  .st::before{position:static;margin-bottom:8px}
+  .st::after{display:none}
+  .tbl td:first-child{width:auto}
+  code{white-space:normal;word-break:break-word}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#"><img src="img/mailerfind-logo.png" alt="Mailerfind" width="125" height="21"><span class="sep"></span>Nucleon</a>
+    <nav class="top-links">
+      <a href="https://help.mailerfind.com">Centro de ayuda</a>
+      <a href="https://github.com/Mailerfind/nucleon">GitHub</a>
+    </nav>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Índice</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="nav" id="nav" aria-label="Índice de la documentación">
+    <h4>Primeros pasos</h4>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#instalacion">Instalación</a>
+    <a href="#primer-uso">Primer uso</a>
+    <h4>Referencia</h4>
+    <a href="#comandos">Comandos</a>
+    <a href="#actualizaciones">Actualizaciones</a>
+    <a href="#terminal">Instalar desde la terminal</a>
+    <h4>Ayuda</h4>
+    <a href="#problemas">Solución de problemas</a>
+  </aside>
+
+  <main class="content">
+    <div class="crumb">Primeros pasos</div>
+    <h1>Instalar Nucleon</h1>
+    <p class="intro">Nucleon se instala como un plugin en la app de escritorio de Claude. El proceso lleva unos dos minutos y solo se hace una vez.</p>
+
+    <div class="callout">
+      <svg viewBox="0 0 20 20" fill="none" stroke="#3f7bfa" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg>
+      <p>Nucleon se distribuye a través del marketplace de Mailerfind, no del directorio de Anthropic. Por este motivo no aparece en el buscador de plugins de Claude: se añade siguiendo los pasos de esta guía.</p>
+    </div>
+
+    <section id="requisitos">
+      <h2>Requisitos</h2>
+      <ul class="plain">
+        <li>La <a href="https://claude.ai/download">app de escritorio de Claude</a>, para Mac o Windows.</li>
+        <li>Un plan <b>Pro, Max, Team o Enterprise</b> de Claude. La pestaña <b>Code</b>, donde funciona Nucleon, no está incluida en el plan gratuito.</li>
+      </ul>
+    </section>
+
+    <section id="instalacion">
+      <h2>Instalación</h2>
+      <div class="steps">
+
+        <div class="st" id="paso-1">
+          <h3>Abre una sesión en Code</h3>
+          <p>En la app de Claude, cambia a la pestaña <b>Code</b> con el icono <code>&lt;/&gt;</code> de la parte superior izquierda y pulsa <b>+ New</b>.</p>
+        </div>
+
+        <div class="st" id="paso-2">
+          <h3>Añade el marketplace de Mailerfind</h3>
+          <p>Escribe este comando en el chat y pulsa <span class="kbd">Enter</span>:</p>
+          <div class="code"><div class="h"><span>Chat de Claude</span><button class="copy" data-copy="/plugin marketplace add Mailerfind/nucleon">Copiar</button></div><pre><b>/plugin</b> marketplace add Mailerfind/nucleon</pre></div>
+          <p>Se abrirá la ventana <b>Add marketplace</b> con la dirección ya completada.</p>
+          <figure class="shot"><img src="img/paso-comando.webp" width="910" height="188" alt="Comando escrito en el chat de una sesión de Code" loading="lazy"></figure>
+          <div class="callout">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#3f7bfa" stroke-width="1.8"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg>
+            <p>Si la ventana no se abre, accede desde <b>Configuración → Plugins → Add → Add marketplace</b> e introduce <code>Mailerfind/nucleon</code>.</p>
+          </div>
+        </div>
+
+        <div class="st" id="paso-3">
+          <h3>Confirma con Sync</h3>
+          <p>Comprueba que el campo <b>URL</b> contiene <code>Mailerfind/nucleon</code> y pulsa <b>Sync</b>. Mantén activada la opción <b>Sync automatically</b> para que Nucleon se actualice automáticamente.</p>
+          <figure class="shot"><img src="img/paso-sync.webp" width="696" height="529" alt="Ventana Add marketplace con Mailerfind/nucleon y el botón Sync" loading="lazy"><figcaption>El aviso sobre marketplaces de terceros aparece con cualquier plugin que no publique Anthropic.</figcaption></figure>
+        </div>
+
+        <div class="st" id="paso-4">
+          <h3>Selecciona Nucleon</h3>
+          <p>Nucleon aparecerá en la lista de plugins del marketplace. Haz clic sobre él para abrir su ficha.</p>
+          <figure class="shot"><img src="img/paso-nucleon.webp" width="1057" height="670" alt="Nucleon en la lista de plugins del marketplace de Mailerfind" loading="lazy"></figure>
+        </div>
+
+        <div class="st" id="paso-5">
+          <h3>Instálalo</h3>
+          <p>Pulsa <b>Add</b>. Nucleon queda instalado junto con el conector de Mailerfind y el panel en vivo.</p>
+          <figure class="shot"><img src="img/paso-add.webp" width="1057" height="723" alt="Ficha de Nucleon con el botón Add" loading="lazy"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="primer-uso">
+      <h2>Primer uso</h2>
+      <p>Abre una <b>sesión nueva</b> en Code, escribe el siguiente comando y pulsa <span class="kbd">Enter</span>. Al escribir <code>/nucleon</code> aparece como sugerencia y puedes seleccionarlo directamente.</p>
+      <div class="code"><div class="h"><span>Chat de Claude</span><button class="copy" data-copy="/nucleon:nucleon">Copiar</button></div><pre><b>/nucleon:nucleon</b></pre></div>
+      <figure class="shot"><img src="img/paso-empezar.webp" width="925" height="517" alt="Sugerencia de /nucleon:nucleon en el chat" loading="lazy"></figure>
+      <p>A partir de aquí, Nucleon te guía en todo el proceso, incluida la conexión con tu cuenta de Mailerfind.</p>
+      <div class="callout warn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="#a86a0b" stroke-width="1.8"><path d="M10 3 2 17h16L10 3Z" stroke-linejoin="round"/><path d="M10 8.5v4M10 14.8v.1" stroke-linecap="round"/></svg>
+        <p>Las sesiones abiertas antes de la instalación no cargan Nucleon. Inicia siempre una sesión nueva después de instalarlo.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="comandos">
+      <div class="crumb">Referencia</div>
+      <h2>Comandos</h2>
+      <table class="tbl">
+        <thead><tr><th>Comando</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td><code>/nucleon:nucleon</code></td><td>Inicia Nucleon o retoma el proceso donde lo dejaste.</td></tr>
+          <tr><td><code>/nucleon:nucleon [texto]</code></td><td>Inicia Nucleon con información adicional, por ejemplo la web de tu negocio: <code>/nucleon:nucleon mi web es tudominio.com</code></td></tr>
+          <tr><td><code>/nucleon-en-vivo</code></td><td>Vuelve a abrir el panel en vivo, donde se muestran los contactos a medida que se encuentran.</td></tr>
+          <tr><td><code>/nucleon-en-vivo demo</code></td><td>Muestra el panel en vivo con datos de ejemplo.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="actualizaciones">
+      <h2>Actualizaciones</h2>
+      <p>Con la opción <b>Sync automatically</b> activada (paso 3), Nucleon recibe las nuevas versiones automáticamente. Puedes cambiar este ajuste en <b>Configuración → Plugins</b>.</p>
+    </section>
+
+    <section id="terminal">
+      <h2>Instalar desde la terminal</h2>
+      <p>Si usas Claude Code en la terminal, ejecuta este comando dentro de Claude Code:</p>
+      <div class="code"><div class="h"><span>Claude Code</span><button class="copy" data-copy="/plugin install nucleon --marketplace Mailerfind/nucleon">Copiar</button></div><pre><b>/plugin</b> install nucleon --marketplace Mailerfind/nucleon</pre></div>
+    </section>
+
+    <hr>
+
+    <section id="problemas">
+      <div class="crumb">Ayuda</div>
+      <h2>Solución de problemas</h2>
+      <table class="tbl">
+        <thead><tr><th>Problema</th><th>Solución</th></tr></thead>
+        <tbody>
+          <tr><td>Nucleon no aparece en el buscador de plugins</td><td>Es el comportamiento esperado: el buscador solo muestra el directorio de Anthropic. Sigue los <a href="#instalacion">pasos de instalación</a>.</td></tr>
+          <tr><td>El comando del paso 2 no abre ninguna ventana</td><td>Añade el marketplace desde <b>Configuración → Plugins → Add → Add marketplace</b> con la dirección <code>Mailerfind/nucleon</code>.</td></tr>
+          <tr><td><code>/nucleon:nucleon</code> no aparece en el chat</td><td>Inicia una sesión nueva con <b>+ New</b>. Si sigue sin aparecer, comprueba en <b>Configuración → Plugins</b> que Nucleon está instalado.</td></tr>
+          <tr><td>La pestaña Code no está disponible</td><td>Tu plan de Claude no la incluye. Necesitas un plan Pro, Max, Team o Enterprise.</td></tr>
+          <tr><td>La ficha indica «Can run code without asking»</td><td>Se refiere al panel en vivo, que consulta a Mailerfind el progreso de tu búsqueda para mostrarlo. No accede a los archivos de tu ordenador.</td></tr>
+          <tr><td>Otro problema</td><td>Escribe a soporte desde <a href="https://app.mailerfind.com">Mailerfind</a> o consulta el <a href="https://help.mailerfind.com">centro de ayuda</a>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="foot">
+      <span>© Mailerfind</span>
+      <span><a href="https://mailerfind.com/privacy-policy/">Privacidad</a> · <a href="https://mailerfind.com/terms-and-conditions/">Términos</a></span>
+    </div>
+  </main>
+
+  <aside class="toc" aria-label="En esta página">
+    <p>En esta página</p>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#instalacion">Instalación</a>
+    <a href="#primer-uso">Primer uso</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#actualizaciones">Actualizaciones</a>
+    <a href="#terminal">Desde la terminal</a>
+    <a href="#problemas">Solución de problemas</a>
+  </aside>
+
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){
+      b.textContent='Copiado';b.classList.add('done');
+      setTimeout(function(){b.textContent='Copiar';b.classList.remove('done')},1600);
+    });
+  });
+});
+var nav=document.getElementById('nav'),menu=document.querySelector('.menu');
+menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+var links=[].slice.call(document.querySelectorAll('.nav a,.toc a'));
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+}
+</script>
+</body>
+</html>
