@@ -6,7 +6,7 @@ Nucleon analiza tu negocio, encuentra clientes potenciales, redacta emails perso
 
 ## Cómo empezar
 
-1. Instala Nucleon. En la app de escritorio, desde **+** → **Plugins**. En la terminal:
+1. Instala Nucleon. En la app de escritorio: **Configuración** → **Plugins** → **Añadir** → **Añadir marketplace** → `Mailerfind/nucleon` → **Instalar**. En la terminal:
 
    ```
    /plugin install nucleon --marketplace Mailerfind/nucleon

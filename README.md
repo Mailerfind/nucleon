@@ -14,15 +14,25 @@ En la app de escritorio de Claude, en la pestaña **Code**, o en la terminal. Si
 
 ### 2. Instala Nucleon
 
-Copia y pega esto en el chat de Claude Code y pulsa Enter:
+Nucleon no está en el buscador de plugins de Claude: se añade desde Mailerfind. Si lo buscas por su nombre, no te saldrá.
+
+**En la app de escritorio de Claude:**
+
+1. Abre **Configuración** (Settings) → **Plugins**.
+2. Pulsa el botón negro **Añadir** (Add), arriba a la derecha, y elige **Añadir marketplace** (Add marketplace).
+3. Pega esto y confirma:
+   ```
+   Mailerfind/nucleon
+   ```
+4. Aparecerá **Nucleon**. Pulsa **Instalar** (Install).
+
+**En la terminal**, basta con pegar esto en Claude Code:
 
 ```
 /plugin install nucleon --marketplace Mailerfind/nucleon
 ```
 
-Listo, Nucleon, la conexión con Mailerfind y el panel en vivo quedan instalados. Si Claude te avisa de que el plugin no es de Anthropic, es normal: viene directamente de Mailerfind.
-
-Si el chat no acepta el comando, abre el botón **+** de la barra de abajo → **Plugins**, añade el marketplace `Mailerfind/nucleon` e instala **nucleon**.
+Con eso quedan instalados Nucleon, la conexión con Mailerfind y el panel en vivo. Si Claude te avisa de que el plugin no es de Anthropic, es normal: viene directamente de Mailerfind.
 
 Necesitas Claude Code, que viene incluido en los planes de pago de Claude (Pro o superior). El plan gratuito no lo incluye.
 
